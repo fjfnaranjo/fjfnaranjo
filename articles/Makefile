@@ -11,10 +11,10 @@ all: $(ARTICLES)
 
 .PHONY: clean
 clean:
-	@$(RM) $(ARTICLES)
+	$(RM) $(ARTICLES)
 
 content/%/index.html: content/%/index.md article.tpl.html
-	@$(PODMAN_PANDOC) "$<" \
+	$(PODMAN_PANDOC) "$<" \
 		--from=markdown+smart \
 		--to=html5 \
 		--standalone \
