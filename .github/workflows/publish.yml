@@ -30,6 +30,13 @@ jobs:
           mv resume.pdf ../webroot/cv/fjfnaranjo-resume.pdf
           mv resume-brief.pdf ../webroot/cv/fjfnaranjo-resume-brief.pdf
           mv resume.docx ../webroot/cv/fjfnaranjo-resume.docx
+      - name: Build Articles
+        working-directory: articles
+        run: |
+          if [ -d content ]; then
+            make
+            rsync -r --delete --exclude='/*/index.md' content/ ../webroot/articles
+          fi
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
