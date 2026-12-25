@@ -9,8 +9,8 @@
 		<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wdth,wght@0,75,300..800;1,75,300..800&display=swap" rel="stylesheet">
 		<style>
 			body {
-				background: #222;
-				color: #fb3;
+				background: #DEDDDA;
+				color: #3D3846;
 
 				font-family: "Open Sans", sans-serif;
 				font-optical-sizing: auto;
@@ -18,11 +18,28 @@
 				font-style: normal;
 				font-variation-settings: "wdth" 75;
 			}
+
 			a {
-				color: #fb3;
+				color: #E66100;
 			}
+
 			a:hover {
-				color: #f3b;
+				color: #E66100;
+			}
+
+			@media (prefers-color-scheme: dark) {
+				body {
+					background: #3D3846;
+					color: #DEDDDA;
+				}
+
+				a {
+					color: #FF7800;
+				}
+
+				a:hover {
+					color: #FF7800;
+				}
 			}
 			h1 {
 				font-size: 4em;
