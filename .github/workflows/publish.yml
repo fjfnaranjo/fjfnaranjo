@@ -13,7 +13,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build_and_deploy:
+    name: Build and deploy
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -21,7 +22,7 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Build Resume
+      - name: Build resumes
         working-directory: resume
         run: |
           make resume.html resume.pdf resume-brief.pdf resume.docx
@@ -30,19 +31,19 @@ jobs:
           mv resume.pdf ../webroot/cv/fjfnaranjo-resume.pdf
           mv resume-brief.pdf ../webroot/cv/fjfnaranjo-resume-brief.pdf
           mv resume.docx ../webroot/cv/fjfnaranjo-resume.docx
-      - name: Build Articles
+      - name: Build articles
         working-directory: articles
         run: |
           if [ -d content ]; then
             make
             rsync -r --delete --exclude='/*/index.md' content/ ../webroot/articles
           fi
-      - name: Setup Pages
+      - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
-      - name: Upload artifact
+      - name: Upload artifacts
         uses: actions/upload-pages-artifact@v3
         with:
           path: 'webroot'
-      - name: Deploy to GitHub Pages
+      - name: Deploy the artifacts to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
